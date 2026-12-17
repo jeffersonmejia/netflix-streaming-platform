@@ -62,7 +62,7 @@ async function mgmtRequest(token, endpoint, options = {}) {
   const text = await res.text();
   const json = text ? JSON.parse(text) : null;
   if (!res.ok) {
-    throw new Error(`Auth0 Management API ${options.method || 'GET'} ${endpoint} failed (${res.status})`);
+    throw new Error(`Auth0 Management API ${options.method || 'GET'} ${endpoint} failed (${res.status}): ${json?.message || ''}`);
   }
   return json;
 }
