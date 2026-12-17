@@ -1,0 +1,243 @@
+{
+  "info": {
+    "name": "Netflix Streaming Platform API (ESPE)",
+    "_postman_id": "a7f14b88-1122-4455-99aa-bcdef0123456",
+    "description": "Colección completa para probar Autenticación (Auth0/JWT/RBAC), Catálogo, Estadísticas view_summary, 3 CRUD (movie, tv_show, season), Transacción ACID y manejo de errores.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "adminToken", "value": "" },
+    { "key": "viewerToken", "value": "" },
+    { "key": "movieId", "value": "" },
+    { "key": "tvShowId", "value": "" },
+    { "key": "seasonId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "01. Health & Auth",
+      "item": [
+        {
+          "name": "Health Check (Public)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/health" }
+        },
+        {
+          "name": "Issue Admin JWT (Local Fallback)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const j = pm.response.json();",
+                  "pm.collectionVariables.set('adminToken', j.accessToken);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"role\":\"admin\"}" },
+            "url": "{{baseUrl}}/auth/jwt/issue"
+          }
+        },
+        {
+          "name": "Issue Viewer JWT (Local Fallback)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const j = pm.response.json();",
+                  "pm.collectionVariables.set('viewerToken', j.accessToken);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"role\":\"viewer\"}" },
+            "url": "{{baseUrl}}/auth/jwt/issue"
+          }
+        },
+        {
+          "name": "Auth0 Token (Admin Role)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"role\":\"admin\"}" },
+            "url": "{{baseUrl}}/auth/auth0/token"
+          }
+        },
+        {
+          "name": "Unauthorized (401 - No Token)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/movies" }
+        },
+        {
+          "name": "Forbidden (403 - Viewer Mutating)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{viewerToken}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\"title\":\"Denied Movie\"}" },
+            "url": "{{baseUrl}}/api/movies"
+          }
+        }
+      ]
+    },
+    {
+      "name": "02. Catalog & View Summary Stats",
+      "item": [
+        {
+          "name": "Catalog Home (WEEKLY)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{viewerToken}}" }],
+            "url": "{{baseUrl}}/api/catalog/home?duration=WEEKLY"
+          }
+        },
+        {
+          "name": "Stats Summary (SEMI_ANNUALLY)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{viewerToken}}" }],
+            "url": "{{baseUrl}}/api/stats/summary?duration=SEMI_ANNUALLY"
+          }
+        },
+        {
+          "name": "Top 10 Ranking (WEEKLY)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{viewerToken}}" }],
+            "url": "{{baseUrl}}/api/stats/top?duration=WEEKLY&limit=10"
+          }
+        }
+      ]
+    },
+    {
+      "name": "03. CRUD Movies",
+      "item": [
+        {
+          "name": "List Movies",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/api/movies?page=1&limit=12&search=Damsel"
+          }
+        },
+        {
+          "name": "Create Movie",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\":\"Liquid Horizon\",\"runtime\":114,\"release_date\":\"2026-04-01\",\"locale\":\"es\",\"available_globally\":true}"
+            },
+            "url": "{{baseUrl}}/api/movies"
+          }
+        },
+        {
+          "name": "Update Movie",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\":\"Liquid Horizon Director Cut\",\"runtime\":128,\"locale\":\"es\",\"available_globally\":true}"
+            },
+            "url": "{{baseUrl}}/api/movies/{{movieId}}"
+          }
+        },
+        {
+          "name": "Soft Delete Movie",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/api/movies/{{movieId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "04. CRUD TV Shows & ACID Transaction",
+      "item": [
+        {
+          "name": "List TV Shows",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/api/tv-shows?page=1&limit=12"
+          }
+        },
+        {
+          "name": "ACID Commit — Create TV Show + First Season",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"tvShow\":{\"title\":\"Distributed Odyssey\",\"locale\":\"es\",\"release_date\":\"2026-05-01\",\"available_globally\":true},\"firstSeason\":{\"title\":\"Distributed Odyssey: Season 1\",\"season_number\":1,\"runtime\":420,\"release_date\":\"2026-05-01\"}}"
+            },
+            "url": "{{baseUrl}}/api/tv-shows/with-first-season"
+          }
+        },
+        {
+          "name": "ACID Rollback — Simulated 2nd Step Failure",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"tvShow\":{\"title\":\"Rollback Test Show\",\"locale\":\"es\"},\"firstSeason\":{\"title\":\"Rollback S1\",\"season_number\":1},\"simulateFailure\":true}"
+            },
+            "url": "{{baseUrl}}/api/tv-shows/with-first-season"
+          }
+        }
+      ]
+    },
+    {
+      "name": "05. CRUD Seasons",
+      "item": [
+        {
+          "name": "List Seasons",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/api/seasons?page=1&limit=12"
+          }
+        },
+        {
+          "name": "Create Season",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\":\"Season 2\",\"season_number\":2,\"tv_show_id\":1,\"runtime\":410}"
+            },
+            "url": "{{baseUrl}}/api/seasons"
+          }
+        }
+      ]
+    }
+  ]
+}
