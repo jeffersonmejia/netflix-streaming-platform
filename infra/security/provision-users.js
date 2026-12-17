@@ -112,6 +112,14 @@ async function main() {
           email_verified: true,
         }),
       });
+    } else {
+      await mgmtRequest(token, `/users/${encodeURIComponent(record.user_id)}`, {
+        method: 'PATCH',
+        body: JSON.stringify({
+          password: user.password,
+          connection: DB_CONNECTION_NAME,
+        }),
+      });
     }
     const role = roleMap.get(user.roleName);
     if (role) {
