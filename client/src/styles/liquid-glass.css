@@ -440,11 +440,13 @@ body::before {
 }
 
 .kpi-card .kpi-value {
-  font-size: 1.85rem;
+  font-size: clamp(1.25rem, 1.9vw, 1.65rem);
   font-weight: 800;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.03em;
   margin-top: 8px;
   color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  word-break: break-word;
 }
 
 /* Apple TV+ Style Poster Media Grid */
