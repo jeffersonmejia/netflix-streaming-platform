@@ -192,6 +192,14 @@ class TvShowService {
         entity: 'tv_show',
         message: `Transacción ACID revertida (ROLLBACK) para serie '${validated.tvShow.title}'`,
       });
+      if (validated.simulateFailure) {
+        const { BadRequestError } = require('../errors/AppError');
+        throw new BadRequestError(
+          `ROLLBACK ejecutado: falló la inserción de la temporada y se revirtió '${validated.tvShow.title}'. Ningún registro quedó guardado.`,
+          null,
+          'ACID_ROLLBACK_EXECUTED'
+        );
+      }
       throw err;
     }
   }
