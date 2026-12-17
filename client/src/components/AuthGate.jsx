@@ -45,12 +45,20 @@ export function AuthGate({ providers, onAuthenticated, authError }) {
         padding: 24,
       }}
     >
-      <div className="hero-card glass-strong" style={{ maxWidth: 660, width: '100%', marginBottom: 0 }}>
-        <span className="badge-pill">
+      <div
+        className="glass-strong"
+        style={{
+          maxWidth: 640,
+          width: '100%',
+          borderRadius: 34,
+          padding: '40px 38px',
+        }}
+      >
+        <span className="badge-pill badge-admin">
           <Sparkles size={13} />
-          ESPE • Aplicaciones Distribuidas • Liquid Glass
+          ESPE • Aplicaciones Distribuidas • iOS 27 Liquid Glass
         </span>
-        <h1 className="hero-title" style={{ fontSize: '2.35rem' }}>
+        <h1 className="hero-title" style={{ fontSize: '2.4rem' }}>
           Netflix Streaming Platform
         </h1>
         <p className="hero-subtitle">
@@ -59,36 +67,38 @@ export function AuthGate({ providers, onAuthenticated, authError }) {
 
         {error && <div className="status-banner error">{error}</div>}
 
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginBottom: 22 }}>
-          {providers?.auth0 && (
-            <a href="/auth/auth0" className="btn-pill btn-primary" style={{ textDecoration: 'none' }}>
-              <Lock size={15} />
-              Iniciar sesión con Auth0 (OIDC)
-            </a>
-          )}
-          {providers?.google && (
-            <a href="/auth/google" className="btn-pill" style={{ textDecoration: 'none' }}>
-              Continuar con Google
-            </a>
-          )}
-          {providers?.github && (
-            <a href="/auth/github" className="btn-pill" style={{ textDecoration: 'none' }}>
-              Continuar con GitHub
-            </a>
-          )}
-        </div>
+        {(providers?.auth0 || providers?.google || providers?.github) && (
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginBottom: 20 }}>
+            {providers?.auth0 && (
+              <a href="/auth/auth0" className="btn-pill btn-primary" style={{ textDecoration: 'none' }}>
+                <Lock size={15} />
+                Iniciar sesión con Auth0 (OIDC)
+              </a>
+            )}
+            {providers?.google && (
+              <a href="/auth/google" className="btn-pill" style={{ textDecoration: 'none' }}>
+                Continuar con Google
+              </a>
+            )}
+            {providers?.github && (
+              <a href="/auth/github" className="btn-pill" style={{ textDecoration: 'none' }}>
+                Continuar con GitHub
+              </a>
+            )}
+          </div>
+        )}
 
         <div
           style={{
-            padding: 18,
-            borderRadius: 20,
-            background: 'rgba(255,255,255,0.05)',
-            border: '1px solid rgba(255,255,255,0.1)',
+            padding: 20,
+            borderRadius: 22,
+            background: 'rgba(255, 255, 255, 0.56)',
+            boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.9)',
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 14 }}>
             <KeyRound size={15} />
-            <strong style={{ fontSize: '0.9rem' }}>Acceso rápido con JWT firmado (RBAC)</strong>
+            <strong style={{ fontSize: '0.92rem' }}>Acceso con JWT firmado (RBAC)</strong>
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
             <button

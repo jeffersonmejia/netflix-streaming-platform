@@ -23,6 +23,7 @@ const { CatalogService } = require('./services/catalogService');
 const { MovieService } = require('./services/movieService');
 const { TvShowService } = require('./services/tvShowService');
 const { SeasonService } = require('./services/seasonService');
+const { ArtworkService } = require('./services/artworkService');
 
 const { AuthController } = require('./controllers/authController');
 const { CatalogController } = require('./controllers/catalogController');
@@ -70,6 +71,7 @@ function createContainer() {
     roleRepository,
     eventBus,
   });
+  const artworkService = new ArtworkService();
 
   // Controllers
   const authController = new AuthController({
@@ -106,6 +108,7 @@ function createContainer() {
       movieService,
       tvShowService,
       seasonService,
+      artworkService,
     },
     controllers: {
       authController,

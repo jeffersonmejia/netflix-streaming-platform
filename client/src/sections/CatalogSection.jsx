@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight, Clock, Layers, Globe } from 'lucide-react';
 import { apiRequest, formatNumber } from '../services/api';
 import { GridSkeleton } from '../components/Skeletons';
+import { ArtworkImage } from '../components/ArtworkImage';
 import { useReveal } from '../hooks/useReveal';
 
 export function CatalogSection({ type, title, searchQuery, onOpenDetail, refreshKey }) {
@@ -66,38 +67,54 @@ export function CatalogSection({ type, title, searchQuery, onOpenDetail, refresh
               <article
                 key={item.id}
                 className="media-card glass-surface"
-                onClick={() => onOpenDetail({ type, id: item.id, title: item.title })}
+                onClick={() =>
+                  onOpenDetail({
+                    type,
+                    id: item.id,
+                    title: item.title,
+                    releaseDate: item.release_date,
+                  })
+                }
               >
-                <div>
-                  <span className="badge-pill">
+                <div className="media-poster-box">
+                  <span className="badge-pill badge-glass-dark media-poster-badge">
                     {type === 'movie' ? 'PELÍCULA' : 'SERIE'}
                     {item.locale ? ` • ${item.locale.toUpperCase()}` : ''}
                   </span>
+                  <ArtworkImage
+                    title={item.title}
+                    type={type}
+                    releaseDate={item.release_date}
+                    alt={item.title}
+                  />
+                </div>
+
+                <div className="media-card-body">
                   <h3>{item.title}</h3>
                   {item.original_title && (
-                    <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+                    <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
                       {item.original_title}
                     </div>
                   )}
-                </div>
 
-                <div className="media-meta">
-                  {type === 'movie' && item.runtime && (
+                  <div className="media-meta">
+                    {type === 'movie' && item.runtime && (
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                        <Clock size={12} /> {item.runtime}m
+                      </span>
+                    )}
+                    {type === 'tv_show' && (
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                        <Layers size={12} /> {item.active_seasons_count || 0} temp.
+                      </span>
+                    )}
                     <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                      <Clock size={13} /> {item.runtime}m
+                      <Globe size={12} /> {item.available_globally ? 'Global' : 'Regional'}
                     </span>
-                  )}
-                  {type === 'tv_show' && (
-                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                      <Layers size={13} /> {item.active_seasons_count || 0} temp.
-                    </span>
-                  )}
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                    <Globe size={13} /> {item.available_globally ? 'Global' : 'Regional'}
-                  </span>
-                  {Number(item.total_hours_viewed) > 0 && (
-                    <span>{formatNumber(item.total_hours_viewed)} h</span>
-                  )}
+                    {Number(item.total_hours_viewed) > 0 && (
+                      <span>{formatNumber(item.total_hours_viewed)} h</span>
+                    )}
+                  </div>
                 </div>
               </article>
             ))}

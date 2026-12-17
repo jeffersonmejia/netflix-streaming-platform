@@ -170,6 +170,16 @@ function createApp(container) {
   apiRouter.get('/catalog/home', controllers.catalogController.getHome);
   apiRouter.get('/stats/summary', controllers.catalogController.getStatsSummary);
   apiRouter.get('/stats/top', controllers.catalogController.getTopRanking);
+  apiRouter.get('/media/artwork', async (req, res, next) => {
+    try {
+      const { title = '', type = 'movie', year = '' } = req.query;
+      const artwork = await services.artworkService.resolveArtwork({ title, type, year });
+      res.setHeader('Cache-Control', 'public, max-age=86400');
+      res.json(artwork);
+    } catch (err) {
+      next(err);
+    }
+  });
 
   // Controlled 500 error test endpoint (admin only, verifies safe 500 handling without secret leaks)
   apiRouter.get('/diagnostics/simulate-error', middlewares.requireRole('admin'), () => {

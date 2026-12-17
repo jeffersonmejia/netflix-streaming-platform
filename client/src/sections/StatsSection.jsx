@@ -2,6 +2,7 @@ import React from 'react';
 import { Trophy, Clock, Eye, Film } from 'lucide-react';
 import { formatNumber } from '../services/api';
 import { KpiSkeleton, TableSkeleton } from '../components/Skeletons';
+import { ArtworkImage } from '../components/ArtworkImage';
 import { useReveal } from '../hooks/useReveal';
 
 export function StatsSection({
@@ -93,39 +94,55 @@ export function StatsSection({
                 </tr>
               </thead>
               <tbody>
-                {(topList || []).map((item, idx) => (
-                  <tr
-                    key={`${item.summary_id}-${idx}`}
-                    style={{ cursor: 'pointer' }}
-                    onClick={() =>
-                      onOpenDetail({
-                        type: item.content_type === 'movie' ? 'movie' : 'tv_show',
-                        id: item.entity_id,
-                        title: item.title,
-                      })
-                    }
-                  >
-                    <td>
-                      <strong>#{idx + 1}</strong>
-                    </td>
-                    <td>
-                      <strong>{item.title}</strong>
-                      {item.season_title && (
-                        <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
-                          {item.season_title}
+                {(topList || []).map((item, idx) => {
+                  const mediaType = item.content_type === 'movie' ? 'movie' : 'tv_show';
+                  return (
+                    <tr
+                      key={`${item.summary_id}-${idx}`}
+                      style={{ cursor: 'pointer' }}
+                      onClick={() =>
+                        onOpenDetail({
+                          type: mediaType,
+                          id: item.entity_id,
+                          title: item.title,
+                          releaseDate: item.release_date,
+                        })
+                      }
+                    >
+                      <td>
+                        <strong>#{idx + 1}</strong>
+                      </td>
+                      <td>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                          <div className="artwork-thumb">
+                            <ArtworkImage
+                              title={item.title}
+                              type={mediaType}
+                              releaseDate={item.release_date}
+                              alt={item.title}
+                            />
+                          </div>
+                          <div>
+                            <strong>{item.title}</strong>
+                            {item.season_title && (
+                              <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
+                                {item.season_title}
+                              </div>
+                            )}
+                          </div>
                         </div>
-                      )}
-                    </td>
-                    <td>
-                      <span className="badge-pill">
-                        {item.content_type === 'movie' ? 'Película' : 'Serie'}
-                      </span>
-                    </td>
-                    <td>{formatNumber(item.hours_viewed)}</td>
-                    <td>{formatNumber(item.views)}</td>
-                    <td>{item.cumulative_weeks_in_top10 ?? '—'}</td>
-                  </tr>
-                ))}
+                      </td>
+                      <td>
+                        <span className="badge-pill">
+                          {item.content_type === 'movie' ? 'Película' : 'Serie'}
+                        </span>
+                      </td>
+                      <td>{formatNumber(item.hours_viewed)}</td>
+                      <td>{formatNumber(item.views)}</td>
+                      <td>{item.cumulative_weeks_in_top10 ?? '—'}</td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>

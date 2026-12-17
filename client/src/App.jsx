@@ -23,19 +23,17 @@ export default function App() {
   const [refreshKey, setRefreshKey] = useState(0);
   const [glassLevel, setGlassLevel] = useState(45);
 
-  // Sync Liquid Glass slider (0 = ultraclear, 100 = tinted) to CSS custom properties
+  // Sync Liquid Glass slider (0 = ultraclear, 100 = tinted) to Light Mode CSS custom properties
   useEffect(() => {
     const root = document.documentElement;
     const ratio = glassLevel / 100;
-    const bgAlpha = (0.04 + ratio * 0.24).toFixed(3);
-    const bgStrong = (0.08 + ratio * 0.3).toFixed(3);
-    const blurPx = Math.round(16 + ratio * 18);
-    const borderAlpha = (0.12 + ratio * 0.14).toFixed(3);
+    const glassAlpha = (0.38 + ratio * 0.52).toFixed(3);
+    const glassStrongAlpha = (0.54 + ratio * 0.42).toFixed(3);
+    const blurPx = Math.round(18 + ratio * 22);
 
-    root.style.setProperty('--glass-bg-alpha', bgAlpha);
-    root.style.setProperty('--glass-bg-strong', bgStrong);
+    root.style.setProperty('--glass-alpha', glassAlpha);
+    root.style.setProperty('--glass-strong-alpha', glassStrongAlpha);
     root.style.setProperty('--glass-blur', `${blurPx}px`);
-    root.style.setProperty('--glass-border', `rgba(255, 255, 255, ${borderAlpha})`);
   }, [glassLevel]);
 
   // Bootstrap authentication state

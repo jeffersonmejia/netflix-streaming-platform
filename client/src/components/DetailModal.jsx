@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { X, Calendar, Clock, Globe, Layers } from 'lucide-react';
 import { apiRequest, formatNumber } from '../services/api';
 import { TableSkeleton } from './Skeletons';
+import { ArtworkImage } from './ArtworkImage';
 
 export function DetailModal({ selection, onClose }) {
   const [data, setData] = useState(null);
@@ -40,18 +41,50 @@ export function DetailModal({ selection, onClose }) {
   return (
     <div className="modal-backdrop" onClick={onClose}>
       <div className="modal-panel glass-strong" onClick={(e) => e.stopPropagation()}>
-        <div className="section-header" style={{ marginBottom: 16 }}>
-          <div>
-            <span className="badge-pill">
-              {selection.type === 'movie' ? 'PELÍCULA' : 'SERIE'}
-            </span>
-            <h2 style={{ marginTop: 10 }}>{data?.title || selection.title}</h2>
-            {data?.original_title && (
-              <p style={{ margin: '4px 0 0', color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
-                Título original: {data.original_title}
-              </p>
-            )}
+        <div
+          style={{
+            display: 'flex',
+            gap: 22,
+            alignItems: 'flex-start',
+            justifyContent: 'space-between',
+            marginBottom: 20,
+            flexWrap: 'wrap',
+          }}
+        >
+          <div style={{ display: 'flex', gap: 18, alignItems: 'center', flex: 1, minWidth: 240 }}>
+            <div
+              style={{
+                width: 96,
+                height: 140,
+                borderRadius: 18,
+                overflow: 'hidden',
+                flexShrink: 0,
+                boxShadow: '0 14px 32px rgba(15, 23, 42, 0.16)',
+              }}
+            >
+              <ArtworkImage
+                title={data?.title || selection.title}
+                type={selection.type}
+                releaseDate={data?.release_date || selection.releaseDate}
+                alt={data?.title || selection.title}
+              />
+            </div>
+
+            <div>
+              <span className="badge-pill">
+                {selection.type === 'movie' ? 'PELÍCULA' : 'SERIE'}
+              </span>
+              <h2 style={{ margin: '10px 0 4px', letterSpacing: '-0.03em' }}>
+                {data?.title || selection.title}
+              </h2>
+              {data?.original_title && (
+                <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '0.88rem' }}>
+                  Título original: {data.original_title}
+                </p>
+              )}
+            </div>
           </div>
+
           <button type="button" className="btn-pill" onClick={onClose} aria-label="Cerrar">
             <X size={16} />
           </button>
