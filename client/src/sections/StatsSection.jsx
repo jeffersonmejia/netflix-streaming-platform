@@ -19,10 +19,7 @@ export function StatsSection({
     <section ref={reveal.ref} className={`section-box glass-surface ${reveal.className}`}>
       <div className="section-header">
         <div>
-          <h2>Estadísticas y Top 10 Global</h2>
-          <p style={{ margin: '4px 0 0', color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
-            Métricas consolidadas desde <code>view_summary</code> por periodo oficial.
-          </p>
+          <h2>Top 10</h2>
         </div>
 
         <div className="nav-tabs">
@@ -31,14 +28,14 @@ export function StatsSection({
             className={`nav-tab ${duration === 'WEEKLY' ? 'active' : ''}`}
             onClick={() => onDurationChange('WEEKLY')}
           >
-            WEEKLY
+            Semanal
           </button>
           <button
             type="button"
             className={`nav-tab ${duration === 'SEMI_ANNUALLY' ? 'active' : ''}`}
             onClick={() => onDurationChange('SEMI_ANNUALLY')}
           >
-            SEMI_ANNUALLY
+            Semestral
           </button>
         </div>
       </div>
@@ -54,7 +51,7 @@ export function StatsSection({
             <div className="kpi-grid">
               <div className="kpi-card glass-surface">
                 <div className="kpi-label" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                  <Clock size={14} /> Horas vistas ({duration})
+                  <Clock size={14} /> Horas vistas
                 </div>
                 <div className="kpi-value">{formatNumber(summary.total_hours_viewed)}</div>
               </div>

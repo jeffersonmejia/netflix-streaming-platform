@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ShieldCheck, Eye, KeyRound, AlertCircle, ArrowRight } from 'lucide-react';
+import { AlertCircle } from 'lucide-react';
 import { apiRequest, setStoredToken } from '../services/api';
 
 function GoogleLogo() {
@@ -30,21 +30,11 @@ function Auth0Logo() {
 }
 
 export function AuthGate({ providers, onAuthenticated, authError }) {
-  const [loadingAction, setLoadingAction] = useState(null);
+  const [loadingRole, setLoadingRole] = useState(null);
   const [error, setError] = useState(authError || null);
 
-  function handleFederatedClick(providerKey, href, label) {
-    if (providers?.[providerKey]) {
-      window.location.href = href;
-      return;
-    }
-    setError(
-      `${label} no tiene credenciales reales cargadas en .env todavía. Pega tus variables ${providerKey.toUpperCase()}_* en el archivo .env de la raíz y reinicia el servidor.`
-    );
-  }
-
-  async function handleJwtLogin(role) {
-    setLoadingAction(role);
+  async function handleRoleLogin(role) {
+    setLoadingRole(role);
     setError(null);
     try {
       const endpoint = providers?.auth0 ? '/auth/auth0/token' : '/auth/jwt/issue';
@@ -69,7 +59,7 @@ export function AuthGate({ providers, onAuthenticated, authError }) {
     } catch (err) {
       setError(err.message);
     } finally {
-      setLoadingAction(null);
+      setLoadingRole(null);
     }
   }
 
@@ -79,33 +69,33 @@ export function AuthGate({ providers, onAuthenticated, authError }) {
         minHeight: '100vh',
         display: 'grid',
         placeItems: 'center',
-        padding: '32px 20px',
+        padding: '28px 20px',
       }}
     >
       <div
         className="glass-strong"
         style={{
-          maxWidth: 460,
+          maxWidth: 400,
           width: '100%',
-          borderRadius: 36,
-          padding: '40px 34px 34px',
+          borderRadius: 34,
+          padding: '38px 30px 32px',
           textAlign: 'center',
         }}
       >
         <div
           style={{
-            width: 58,
-            height: 58,
-            borderRadius: 18,
+            width: 52,
+            height: 52,
+            borderRadius: 16,
             margin: '0 auto 18px',
             background: 'linear-gradient(145deg, #ff3b30, #e50914)',
             color: '#fff',
             display: 'grid',
             placeItems: 'center',
             fontWeight: 900,
-            fontSize: '1.65rem',
+            fontSize: '1.5rem',
             letterSpacing: '-0.04em',
-            boxShadow: '0 16px 34px rgba(229, 9, 20, 0.3)',
+            boxShadow: '0 14px 28px rgba(229, 9, 20, 0.26)',
           }}
         >
           N
@@ -113,24 +103,23 @@ export function AuthGate({ providers, onAuthenticated, authError }) {
 
         <h1
           style={{
-            margin: '0 0 8px',
-            fontSize: '1.85rem',
-            fontWeight: 800,
-            letterSpacing: '-0.04em',
+            margin: '0 0 6px',
+            fontSize: '1.65rem',
+            fontWeight: 700,
+            letterSpacing: '-0.035em',
             color: 'var(--text-primary)',
           }}
         >
-          Iniciar sesión en NetflixDB
+          Inicia sesión
         </h1>
         <p
           style={{
             margin: '0 0 26px',
-            fontSize: '0.94rem',
-            lineHeight: 1.5,
-            color: 'var(--text-secondary)',
+            fontSize: '0.9rem',
+            color: 'var(--text-muted)',
           }}
         >
-          Autenticación federada OAuth 2.0 / OIDC con control de acceso por roles (RBAC).
+          Accede al catálogo de películas y series
         </p>
 
         {error && (
@@ -140,94 +129,74 @@ export function AuthGate({ providers, onAuthenticated, authError }) {
               textAlign: 'left',
               display: 'flex',
               alignItems: 'flex-start',
-              gap: 10,
-              fontSize: '0.84rem',
+              gap: 9,
+              fontSize: '0.83rem',
             }}
           >
-            <AlertCircle size={17} style={{ flexShrink: 0, marginTop: 1 }} />
+            <AlertCircle size={16} style={{ flexShrink: 0, marginTop: 1 }} />
             <span>{error}</span>
           </div>
         )}
 
-        {/* Federated Identity Providers */}
-        <div style={{ display: 'grid', gap: 10, marginBottom: 22 }}>
-          <button
-            type="button"
+        <div style={{ display: 'grid', gap: 10 }}>
+          <a
+            href="/auth/auth0"
             className="btn-pill"
             style={{
               width: '100%',
-              justifyContent: 'space-between',
+              justifyContent: 'center',
               padding: '13px 18px',
               fontSize: '0.92rem',
+              textDecoration: 'none',
             }}
-            onClick={() => handleFederatedClick('auth0', '/auth/auth0', 'Auth0 OIDC')}
           >
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 11 }}>
-              <Auth0Logo />
-              Continuar con Auth0 (OIDC)
-            </span>
-            <span className="badge-pill" style={{ fontSize: '0.68rem' }}>
-              {providers?.auth0 ? 'Activo' : 'Pendiente .env'}
-            </span>
-          </button>
+            <Auth0Logo />
+            <span>Continuar con Auth0</span>
+          </a>
 
-          <button
-            type="button"
+          <a
+            href="/auth/google"
             className="btn-pill"
             style={{
               width: '100%',
-              justifyContent: 'space-between',
+              justifyContent: 'center',
               padding: '13px 18px',
               fontSize: '0.92rem',
+              textDecoration: 'none',
             }}
-            onClick={() => handleFederatedClick('google', '/auth/google', 'Google OAuth 2.0')}
           >
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 11 }}>
-              <GoogleLogo />
-              Continuar con Google
-            </span>
-            <span className="badge-pill" style={{ fontSize: '0.68rem' }}>
-              {providers?.google ? 'Activo' : 'Pendiente .env'}
-            </span>
-          </button>
+            <GoogleLogo />
+            <span>Continuar con Google</span>
+          </a>
 
-          <button
-            type="button"
+          <a
+            href="/auth/github"
             className="btn-pill"
             style={{
               width: '100%',
-              justifyContent: 'space-between',
+              justifyContent: 'center',
               padding: '13px 18px',
               fontSize: '0.92rem',
+              textDecoration: 'none',
             }}
-            onClick={() => handleFederatedClick('github', '/auth/github', 'GitHub OAuth 2.0')}
           >
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 11 }}>
-              <GitHubLogo />
-              Continuar con GitHub
-            </span>
-            <span className="badge-pill" style={{ fontSize: '0.68rem' }}>
-              {providers?.github ? 'Activo' : 'Pendiente .env'}
-            </span>
-          </button>
+            <GitHubLogo />
+            <span>Continuar con GitHub</span>
+          </a>
         </div>
 
-        {/* Subtle divider */}
         <div
           style={{
             display: 'flex',
             alignItems: 'center',
             gap: 12,
-            margin: '18px 0',
+            margin: '22px 0 18px',
             color: 'var(--text-muted)',
-            fontSize: '0.76rem',
-            fontWeight: 600,
+            fontSize: '0.78rem',
           }}
         >
           <span style={{ flex: 1, height: 1, background: 'var(--divider-hairline)' }} />
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-            <KeyRound size={12} /> ACCESO RÁPIDO JWT (RBAC)
-          </span>
+          <span>o accede con cuenta de prueba</span>
           <span style={{ flex: 1, height: 1, background: 'var(--divider-hairline)' }} />
         </div>
 
@@ -236,22 +205,19 @@ export function AuthGate({ providers, onAuthenticated, authError }) {
             type="button"
             className="btn-pill btn-primary"
             style={{ justifyContent: 'center', padding: '12px 14px' }}
-            disabled={Boolean(loadingAction)}
-            onClick={() => handleJwtLogin('admin')}
+            disabled={Boolean(loadingRole)}
+            onClick={() => handleRoleLogin('admin')}
           >
-            <ShieldCheck size={15} />
-            {loadingAction === 'admin' ? 'Entrando...' : 'Admin'}
-            <ArrowRight size={14} />
+            {loadingRole === 'admin' ? 'Entrando...' : 'Admin'}
           </button>
           <button
             type="button"
             className="btn-pill"
             style={{ justifyContent: 'center', padding: '12px 14px' }}
-            disabled={Boolean(loadingAction)}
-            onClick={() => handleJwtLogin('viewer')}
+            disabled={Boolean(loadingRole)}
+            onClick={() => handleRoleLogin('viewer')}
           >
-            <Eye size={15} />
-            {loadingAction === 'viewer' ? 'Entrando...' : 'Viewer'}
+            {loadingRole === 'viewer' ? 'Entrando...' : 'Viewer'}
           </button>
         </div>
       </div>

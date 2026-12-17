@@ -4,10 +4,10 @@ import { apiRequest } from '../services/api';
 import { TableSkeleton } from '../components/Skeletons';
 
 const ADMIN_TABS = [
-  { id: 'movies', label: 'CRUD Películas' },
-  { id: 'tv-shows', label: 'CRUD Series' },
-  { id: 'seasons', label: 'CRUD Temporadas' },
-  { id: 'acid', label: 'Transacción ACID (Serie + Temp. 1)' },
+  { id: 'movies', label: 'Películas' },
+  { id: 'tv-shows', label: 'Series' },
+  { id: 'seasons', label: 'Temporadas' },
+  { id: 'acid', label: 'Serie + Temporada 1' },
 ];
 
 export function AdminSection({ user, onDataMutated }) {
@@ -246,12 +246,7 @@ export function AdminSection({ user, onDataMutated }) {
     <section className="section-box glass-surface">
       <div className="section-header">
         <div>
-          <h2>Panel de Administración (RBAC: {user?.role?.toUpperCase()})</h2>
-          <p style={{ margin: '4px 0 0', color: 'var(--text-secondary)', fontSize: '0.88rem' }}>
-            {user?.role === 'admin'
-              ? 'Tienes privilegios completos de escritura (CRUD + Transacción ACID).'
-              : 'Modo Viewer (solo lectura): intentar mutar datos devolverá HTTP 403 controlado desde el backend.'}
-          </p>
+          <h2>Administración</h2>
         </div>
 
         <button type="button" className="btn-pill" onClick={() => loadCurrentList(subTab)}>
@@ -426,9 +421,6 @@ export function AdminSection({ user, onDataMutated }) {
 
       {subTab === 'acid' && (
         <form onSubmit={submitAcid}>
-          <p style={{ color: 'var(--text-secondary)', marginTop: 0 }}>
-            Inserta atómicamente una <strong>tv_show</strong> y su primera <strong>season</strong> dentro de una transacción PostgreSQL (<code>BEGIN / COMMIT / ROLLBACK</code>).
-          </p>
           <div className="form-grid">
             <div className="field">
               <label>Título de la nueva Serie *</label>
@@ -472,12 +464,12 @@ export function AdminSection({ user, onDataMutated }) {
               onChange={(e) => setAcidForm({ ...acidForm, simulateFailure: e.target.checked })}
             />
             <span style={{ fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
-              Forzar fallo controlado en la 2ª inserción (demuestra ROLLBACK real en PostgreSQL)
+              Simular error en la temporada (Rollback)
             </span>
           </label>
 
           <button type="submit" className="btn-pill btn-primary">
-            <Database size={15} /> Ejecutar Transacción ACID
+            <Database size={15} /> Registrar serie y temporada
           </button>
         </form>
       )}

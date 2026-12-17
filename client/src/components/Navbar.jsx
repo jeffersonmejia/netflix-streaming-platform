@@ -31,7 +31,7 @@ export function Navbar({
       <nav className="navbar-pill glass-strong">
         <div className="brand-mark" onClick={() => onTabChange('home')}>
           <span className="brand-dot">N</span>
-          <span>NetflixDB</span>
+          <span>Netflix</span>
         </div>
 
         <div className="nav-tabs" role="tablist">
@@ -56,8 +56,8 @@ export function Navbar({
             type="search"
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
-            placeholder="Buscar por título..."
-            aria-label="Buscar por título"
+            placeholder="Buscar..."
+            aria-label="Buscar"
           />
         </div>
 
@@ -65,7 +65,7 @@ export function Navbar({
           {user && (
             <span className={`badge-pill ${user.role === 'admin' ? 'badge-admin' : 'badge-viewer'}`}>
               <UserCheck size={13} />
-              {user.role.toUpperCase()}
+              {user.role === 'admin' ? 'Admin' : 'Viewer'}
             </span>
           )}
 
