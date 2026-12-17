@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { apiRequest } from '../services/api';
 
 const artworkClientCache = new Map();
@@ -20,14 +20,10 @@ function getGradientForTitle(title = '') {
   return FALLBACK_GRADIENTS[Math.abs(hash)];
 }
 
-/**
- * ArtworkImage — Resolves real associated poster photography via `/api/media/artwork`
- * and displays a smooth iOS 27 Liquid Glass skeleton shimmer until the image is
- * fetched AND fully decoded by the browser.
- */
 export function ArtworkImage({ title, type = 'movie', releaseDate = '', alt, className = '' }) {
   const year = releaseDate ? String(releaseDate).slice(0, 4) : '';
   const cacheKey = `${type}:${title}:${year}`;
+  const imgRef = useRef(null);
 
   const [imageUrl, setImageUrl] = useState(() =>
     artworkClientCache.has(cacheKey) ? artworkClientCache.get(cacheKey) : undefined
@@ -65,6 +61,13 @@ export function ArtworkImage({ title, type = 'movie', releaseDate = '', alt, cla
     };
   }, [cacheKey, title, type, year]);
 
+  useEffect(() => {
+    const el = imgRef.current;
+    if (el && el.complete && el.naturalWidth > 0) {
+      setImgLoaded(true);
+    }
+  }, [imageUrl]);
+
   const isFetchingUrl = imageUrl === undefined;
   const showSkeleton = isFetchingUrl || (Boolean(imageUrl) && !imgLoaded && !imgError);
 
@@ -80,11 +83,11 @@ export function ArtworkImage({ title, type = 'movie', releaseDate = '', alt, cla
 
       {imageUrl && !imgError ? (
         <img
+          ref={imgRef}
           src={imageUrl}
           alt={alt || title}
           loading="lazy"
           decoding="async"
-          referrerPolicy="no-referrer"
           className={`artwork-img ${imgLoaded ? 'loaded' : ''}`}
           onLoad={() => setImgLoaded(true)}
           onError={() => setImgError(true)}

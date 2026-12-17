@@ -113,8 +113,19 @@ function createApp(container) {
   });
 
   // ---------------------------------------------------------------------------
-  // Public Health Endpoint
+  // Public Health Endpoint & Allowlisted Same-Origin Artwork Image Proxy
   // ---------------------------------------------------------------------------
+  app.get('/api/media/image', async (req, res) => {
+    const rawUrl = typeof req.query.url === 'string' ? req.query.url : '';
+    const img = await services.artworkService.fetchProxiedImage(rawUrl);
+    if (!img) {
+      return res.status(404).end();
+    }
+    res.setHeader('Content-Type', img.contentType);
+    res.setHeader('Cache-Control', 'public, max-age=86400');
+    return res.send(img.buffer);
+  });
+
   app.get('/api/health', async (req, res) => {
     let dbStatus = 'down';
     try {
