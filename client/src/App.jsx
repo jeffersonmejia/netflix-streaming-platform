@@ -21,20 +21,6 @@ export default function App() {
   const [homeLoading, setHomeLoading] = useState(false);
   const [selection, setSelection] = useState(null);
   const [refreshKey, setRefreshKey] = useState(0);
-  const [glassLevel, setGlassLevel] = useState(45);
-
-  // Sync Liquid Glass slider (0 = ultraclear, 100 = tinted) to Light Mode CSS custom properties
-  useEffect(() => {
-    const root = document.documentElement;
-    const ratio = glassLevel / 100;
-    const glassAlpha = (0.38 + ratio * 0.52).toFixed(3);
-    const glassStrongAlpha = (0.54 + ratio * 0.42).toFixed(3);
-    const blurPx = Math.round(18 + ratio * 22);
-
-    root.style.setProperty('--glass-alpha', glassAlpha);
-    root.style.setProperty('--glass-strong-alpha', glassStrongAlpha);
-    root.style.setProperty('--glass-blur', `${blurPx}px`);
-  }, [glassLevel]);
 
   // Bootstrap authentication state
   useEffect(() => {
@@ -116,8 +102,6 @@ export default function App() {
         }}
         user={user}
         onLogout={handleLogout}
-        glassLevel={glassLevel}
-        onGlassLevelChange={setGlassLevel}
       />
 
       {activeTab === 'home' && (
