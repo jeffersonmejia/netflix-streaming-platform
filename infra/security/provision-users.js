@@ -117,7 +117,6 @@ async function main() {
         method: 'PATCH',
         body: JSON.stringify({
           password: user.password,
-          connection: DB_CONNECTION_NAME,
         }),
       });
     }
