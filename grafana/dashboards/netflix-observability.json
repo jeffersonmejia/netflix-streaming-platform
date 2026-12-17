@@ -1,0 +1,86 @@
+{
+  "uid": "netflix-observability",
+  "title": "Netflix Streaming Platform — Loki Structured Logs",
+  "tags": ["netflix", "loki", "observability", "espe"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "10s",
+  "templating": {
+    "list": [
+      {
+        "name": "service",
+        "type": "textbox",
+        "label": "Service",
+        "current": { "text": "netflix-streaming-api", "value": "netflix-streaming-api" }
+      },
+      {
+        "name": "level",
+        "type": "custom",
+        "label": "Level",
+        "query": ".*,info,warn,error",
+        "current": { "text": ".*", "value": ".*" }
+      },
+      {
+        "name": "operation",
+        "type": "textbox",
+        "label": "Operation",
+        "current": { "text": "", "value": "" }
+      },
+      {
+        "name": "requestId",
+        "type": "textbox",
+        "label": "Request ID",
+        "current": { "text": "", "value": "" }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Eventos por Nivel (Log Rate)",
+      "datasource": { "type": "loki", "uid": "loki" },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (level) (count_over_time({service=\"$service\"}[1m]))"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Errores y Accesos Denegados (última hora)",
+      "datasource": { "type": "loki", "uid": "loki" },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(count_over_time({service=\"$service\", level=~\"warn|error\"}[1h]))"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "logs",
+      "title": "Flujo de Logs JSON Estructurados (Filtro por service, level, operation, requestId)",
+      "datasource": { "type": "loki", "uid": "loki" },
+      "gridPos": { "h": 14, "w": 24, "x": 0, "y": 8 },
+      "options": {
+        "showTime": true,
+        "showLabels": true,
+        "prettifyLogMessage": true,
+        "enableLogDetails": true,
+        "sortOrder": "Descending"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "{service=\"$service\", level=~\"$level\"} |= \"$operation\" |= \"$requestId\" | json"
+        }
+      ]
+    }
+  ]
+}

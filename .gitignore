@@ -1,0 +1,30 @@
+# Secrets & local environment
+.env
+.env.*
+!.env.example
+
+# Excluded local references & exam prompt
+requirements.md
+tokens-app/
+
+# Dependencies & build outputs
+node_modules/
+client/node_modules/
+client/dist/
+dist/
+.pnpm-store/
+
+# Logs & runtime artifacts
+logs/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Ephemeral Auth0 deploy config
+infra/security/config.local.json
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
