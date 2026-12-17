@@ -35,7 +35,7 @@ export function Navbar({
         </div>
 
         <div className="nav-tabs" role="tablist">
-          {TABS.map(({ id, label, icon: Icon }) => (
+          {TABS.filter((tab) => tab.id !== 'admin' || user?.role === 'admin').map(({ id, label, icon: Icon }) => (
             <button
               key={id}
               type="button"

@@ -40,6 +40,13 @@ export default function App() {
       .finally(() => setAuthLoading(false));
   }, []);
 
+  // Guard: if a non-admin user is somehow on the admin tab, send them back to home
+  useEffect(() => {
+    if (user && user.role !== 'admin' && activeTab === 'admin') {
+      setActiveTab('home');
+    }
+  }, [user, activeTab]);
+
   // Load Home & Stats whenever authenticated or duration changes
   useEffect(() => {
     if (!user) return;
@@ -161,7 +168,7 @@ export default function App() {
         />
       )}
 
-      {activeTab === 'admin' && (
+      {activeTab === 'admin' && user.role === 'admin' && (
         <AdminSection
           user={user}
           onDataMutated={() => setRefreshKey((k) => k + 1)}
