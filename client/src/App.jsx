@@ -4,6 +4,7 @@ import { Navbar } from './components/Navbar';
 import { AuthGate } from './components/AuthGate';
 import { DetailModal } from './components/DetailModal';
 import { HeroSection } from './sections/HeroSection';
+import { ProfileSection } from './sections/ProfileSection';
 import { StatsSection } from './sections/StatsSection';
 import { CatalogSection } from './sections/CatalogSection';
 import { AdminSection } from './sections/AdminSection';
@@ -113,6 +114,7 @@ export default function App() {
             onOpenDetail={setSelection}
             onExploreStats={() => setActiveTab('stats')}
           />
+          <ProfileSection user={user} />
           <StatsSection
             duration={duration}
             onDurationChange={setDuration}

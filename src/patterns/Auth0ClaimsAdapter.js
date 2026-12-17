@@ -35,6 +35,7 @@ class Auth0ClaimsAdapter {
     const sub = payload.sub || payload.id || 'anonymous';
     const email = payload.email || null;
     const name = payload.name || payload.nickname || email || sub;
+    const picture = payload.picture || payload.photos?.[0]?.value || null;
 
     let role = null;
 
@@ -74,6 +75,7 @@ class Auth0ClaimsAdapter {
       sub,
       email,
       name,
+      picture,
       role,
       permissions: effectivePermissions,
       issuer: payload.iss || null,

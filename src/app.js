@@ -30,6 +30,7 @@ function configurePassport(env, claimsAdapter) {
                 sub: `google|${profile.id}`,
                 email,
                 name: profile.displayName || email,
+                picture: profile.photos?.[0]?.value || null,
               },
               tokenType: 'session-google',
             });
@@ -58,6 +59,7 @@ function configurePassport(env, claimsAdapter) {
                 sub: `github|${profile.id}`,
                 email,
                 name: profile.displayName || profile.username,
+                picture: profile.photos?.[0]?.value || null,
               },
               tokenType: 'session-github',
             });
