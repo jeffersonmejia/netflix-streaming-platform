@@ -6,6 +6,7 @@
 # Excluded local references & exam prompt
 requirements.md
 tokens-app/
+evidencia_fragmentos_codigo.txt
 
 # Dependencies & build outputs
 node_modules/

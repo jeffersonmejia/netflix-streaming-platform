@@ -11,6 +11,11 @@
     "build": "pnpm --filter client build",
     "build:client": "pnpm --filter client build",
     "auth0:deploy": "bash infra/security/deploy.sh",
+    "test": "node --test --test-reporter=spec tests/solid.test.mjs tests/acid.test.mjs tests/api.test.mjs",
+    "test:solid": "node --test --test-reporter=spec tests/solid.test.mjs",
+    "test:acid": "node --test --test-reporter=spec tests/acid.test.mjs",
+    "test:api": "node --test --test-reporter=spec tests/api.test.mjs",
+    "test:all": "pnpm test",
     "verify": "node scripts/verify-all.mjs"
   },
   "dependencies": {
