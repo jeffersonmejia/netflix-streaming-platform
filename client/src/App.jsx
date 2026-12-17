@@ -189,7 +189,7 @@ export default function App() {
             </div>
             <h2 style={{ margin: '0 0 8px', letterSpacing: '-0.03em' }}>Acceso restringido</h2>
             <p style={{ margin: '0 0 24px', color: 'var(--text-secondary)', fontSize: '0.95rem' }}>
-              Tu cuenta tiene rol <strong>Viewer</strong> (solo lectura). Se requiere rol <strong>Admin</strong> para gestionar películas, series o temporadas.
+              No tienes permisos para acceder a esta sección.
             </p>
             <button type="button" className="btn-pill btn-primary" onClick={() => setActiveTab('home')}>
               Volver al inicio

@@ -108,8 +108,8 @@ function createAuthMiddleware({ authService, claimsAdapter, eventBus }) {
       }
       if (!allowedRoles.includes(req.authContext.role)) {
         const err = new ForbiddenError(
-          `Acceso denegado. Se requiere rol [${allowedRoles.join(', ')}]; tu rol actual es '${req.authContext.role}'.`,
-          'INSUFFICIENT_ROLE'
+          'No tienes permisos suficientes para esta operación.',
+          'FORBIDDEN'
         );
         eventBus.emit({
           level: 'warn',
