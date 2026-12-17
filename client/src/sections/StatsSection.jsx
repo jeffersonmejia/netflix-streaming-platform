@@ -63,7 +63,7 @@ export function StatsSection({
               </div>
               <div className="kpi-card glass-surface">
                 <div className="kpi-label" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                  <Film size={14} /> Películas / Series activas
+                  <Film size={14} /> Películas / Series
                 </div>
                 <div className="kpi-value">
                   {formatNumber(summary.total_movies)} / {formatNumber(summary.total_tv_shows)}

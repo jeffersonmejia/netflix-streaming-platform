@@ -45,6 +45,25 @@ export async function apiRequest(path, options = {}) {
 }
 
 export function formatNumber(num) {
-  if (num === null || num === undefined) return '—';
-  return new Intl.NumberFormat('es-EC').format(Number(num));
+  if (num === null || num === undefined || num === '') return '—';
+  const n = Number(num);
+  if (!Number.isFinite(n)) return '—';
+
+  const abs = Math.abs(n);
+  const fmt = (val, suffix) => {
+    const rounded = val >= 100 ? Math.round(val) : Math.round(val * 10) / 10;
+    return `${rounded}${suffix}`;
+  };
+
+  if (abs >= 1e9) return fmt(n / 1e9, 'B');
+  if (abs >= 1e6) return fmt(n / 1e6, 'M');
+  if (abs >= 1e3) return fmt(n / 1e3, 'K');
+  return String(Math.round(n));
+}
+
+export function formatExactNumber(num) {
+  if (num === null || num === undefined || num === '') return '—';
+  const n = Number(num);
+  if (!Number.isFinite(n)) return '—';
+  return new Intl.NumberFormat('es-EC').format(n);
 }

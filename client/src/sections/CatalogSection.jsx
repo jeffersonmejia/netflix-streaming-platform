@@ -50,7 +50,7 @@ export function CatalogSection({ type, title, searchQuery, onOpenDetail, refresh
         <div>
           <h2>{title}</h2>
           <p style={{ margin: '4px 0 0', color: 'var(--text-secondary)', fontSize: '0.88rem' }}>
-            {formatNumber(data.pagination?.total || 0)} títulos activos disponibles
+            {formatNumber(data.pagination?.total || 0)} títulos
             {searchQuery ? ` para "${searchQuery}"` : ''}
           </p>
         </div>
