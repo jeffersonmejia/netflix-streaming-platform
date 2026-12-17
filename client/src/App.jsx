@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Lock } from 'lucide-react';
 import { Navbar } from './components/Navbar';
 import { AuthGate } from './components/AuthGate';
 import { DetailModal } from './components/DetailModal';
@@ -39,13 +40,6 @@ export default function App() {
       .catch(() => {})
       .finally(() => setAuthLoading(false));
   }, []);
-
-  // Guard: if a non-admin user is somehow on the admin tab, send them back to home
-  useEffect(() => {
-    if (user && user.role !== 'admin' && activeTab === 'admin') {
-      setActiveTab('home');
-    }
-  }, [user, activeTab]);
 
   // Load Home & Stats whenever authenticated or duration changes
   useEffect(() => {
@@ -168,12 +162,40 @@ export default function App() {
         />
       )}
 
-      {activeTab === 'admin' && user.role === 'admin' && (
-        <AdminSection
-          user={user}
-          onDataMutated={() => setRefreshKey((k) => k + 1)}
-        />
-      )}
+      {activeTab === 'admin' &&
+        (user.role === 'admin' ? (
+          <AdminSection
+            user={user}
+            onDataMutated={() => setRefreshKey((k) => k + 1)}
+          />
+        ) : (
+          <section
+            className="section-box glass-strong"
+            style={{ textAlign: 'center', padding: '56px 28px', maxWidth: 560, margin: '24px auto' }}
+          >
+            <div
+              style={{
+                width: 56,
+                height: 56,
+                borderRadius: 18,
+                margin: '0 auto 18px',
+                background: 'rgba(229, 9, 20, 0.1)',
+                color: '#c70010',
+                display: 'grid',
+                placeItems: 'center',
+              }}
+            >
+              <Lock size={24} />
+            </div>
+            <h2 style={{ margin: '0 0 8px', letterSpacing: '-0.03em' }}>Acceso restringido</h2>
+            <p style={{ margin: '0 0 24px', color: 'var(--text-secondary)', fontSize: '0.95rem' }}>
+              Tu cuenta tiene rol <strong>Viewer</strong> (solo lectura). Se requiere rol <strong>Admin</strong> para gestionar películas, series o temporadas.
+            </p>
+            <button type="button" className="btn-pill btn-primary" onClick={() => setActiveTab('home')}>
+              Volver al inicio
+            </button>
+          </section>
+        ))}
 
       <DetailModal selection={selection} onClose={() => setSelection(null)} />
     </div>
